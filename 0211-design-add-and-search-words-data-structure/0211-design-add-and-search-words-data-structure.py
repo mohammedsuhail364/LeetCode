@@ -1,35 +1,31 @@
-class Trie:
-    def __init__(self):
-        self.children={}
-        self.isLast=False
-
 class WordDictionary:
 
     def __init__(self):
-        self.trie=Trie()
+        self.children={}
+        self.isEnd=False
 
     def addWord(self, word: str) -> None:
-        cur = self.trie
+        cur=self
         for w in word:
             if w not in cur.children:
-                cur.children[w] = Trie()
+                cur.children[w]=WordDictionary()
             cur=cur.children[w]
-        cur.isLast = True 
+        cur.isEnd=True
 
     def search(self, word: str) -> bool:
         def dfs(node,i):
-            if i==len(word):
-                return node.isLast
-            ch = word[i]
+            if i>=len(word):
+                return node.isEnd
+            ch=word[i]
             if ch==".":
-                # try all paths
                 for child in node.children.values():
-                    if dfs(child,i+1):return True
-                return False
+                    if dfs(child,i+1):
+                        return True
             if ch not in node.children:return False
-            return dfs(node.children[ch],i+1)
-        return dfs(self.trie,0)
 
+            return dfs(node.children[ch],i+1)
+
+        return dfs(self,0)
 
 # Your WordDictionary object will be instantiated and called as such:
 # obj = WordDictionary()
