@@ -1,30 +1,31 @@
 class Trie:
 
     def __init__(self):
-        self.children ={}
-        self.isLast = False 
+        self.children={}
+        self.isEnd=False    
 
     def insert(self, word: str) -> None:
-        cur = self
+        cur=self
         for w in word:
             if w not in cur.children:
-                cur.children[w] = Trie()
+                cur.children[w]=Trie()
             cur=cur.children[w]
-        cur.isLast = True
+        cur.isEnd=True
     def search(self, word: str) -> bool:
-        cur = self
+        cur=self
         for w in word:
             if w not in cur.children:
                 return False
             cur=cur.children[w]
-        return cur.isLast
+        return cur.isEnd
     def startsWith(self, prefix: str) -> bool:
-        cur = self
+        cur=self
         for w in prefix:
             if w not in cur.children:
                 return False
             cur=cur.children[w]
         return True
+
 
 # Your Trie object will be instantiated and called as such:
 # obj = Trie()
