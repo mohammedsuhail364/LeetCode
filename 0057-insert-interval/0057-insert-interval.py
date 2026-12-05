@@ -1,13 +1,13 @@
 class Solution:
-    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
-        # first find the intersection point for new intervel
+    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:
         res=[]
         i=0
         n=len(intervals)
+        # find the intervals does not affected by the new interval
         while i<n and intervals[i][1]<newInterval[0]:
             res.append(intervals[i])
             i+=1
-        # this is the point we want to intersect but also we want to merge the intervals when we insert
+        # we find the insertion point now need to insert the new interval
         while i<n and intervals[i][0]<=newInterval[1]:
             newInterval[0]=min(intervals[i][0],newInterval[0])
             newInterval[1]=max(intervals[i][1],newInterval[1])
