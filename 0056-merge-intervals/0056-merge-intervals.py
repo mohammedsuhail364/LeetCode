@@ -1,13 +1,13 @@
 class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
         intervals.sort()
-        res=[intervals[0]]
-        for i in range(1,len(intervals)):
-            prev=res.pop()
-            cur=intervals[i]
-            if prev[-1]>=cur[0]:
-                res.append([prev[0],max(prev[-1],cur[-1])])
+        stack=[]
+        for s,e in intervals:
+            if stack and (stack[-1][0]<=s<=stack[-1][1] or stack[-1][0]<=e<=stack[-1][1]):
+                s1,e1 = stack.pop()
+                new_s=min(s,s1)
+                new_e=max(e1,e)
+                stack.append([new_s,new_e])
             else:
-                res.append(prev)
-                res.append(cur)
-        return res
+                stack.append([s,e])
+        return stack
