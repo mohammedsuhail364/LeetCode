@@ -1,15 +1,13 @@
 class Solution:
-    def findMinArrowShots(self, points: List[List[int]]) -> int:
-        # refer neetcode
+    def findMinArrowShots(self, points: list[list[int]]) -> int:
+        # just to find the intersection points if the intervals are intersect then the arrow reduces 
+        # if no intersections need n arrows
+        res=len(points)
         points.sort()
-        res=len(points) # for point we need a arrow if not intersect intervals
-        prev=points[0]
-        for i in range(1,len(points)):
-            cur=points[i]
-            # if merge occurs
-            if prev[-1]>=cur[0]:
+        prev = points[0]
+        for s,e in points[1:]:
+            if prev[-1]>=s:
                 res-=1
-                prev=[cur[0],min(cur[-1],prev[-1])]
-            else:
-                prev=cur
+                prev=[s,min(prev[-1],e)]
+            else:prev=[s,e]
         return res
