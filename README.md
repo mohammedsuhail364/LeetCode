@@ -1649,6 +1649,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0279-perfect-squares](https://github.com/mohammedsuhail364/LeetCode/tree/master/0279-perfect-squares) |
 | [0282-expression-add-operators](https://github.com/mohammedsuhail364/LeetCode/tree/master/0282-expression-add-operators) |
 | [0313-super-ugly-number](https://github.com/mohammedsuhail364/LeetCode/tree/master/0313-super-ugly-number) |
+| [0319-bulb-switcher](https://github.com/mohammedsuhail364/LeetCode/tree/master/0319-bulb-switcher) |
 | [0326-power-of-three](https://github.com/mohammedsuhail364/LeetCode/tree/master/0326-power-of-three) |
 | [0368-largest-divisible-subset](https://github.com/mohammedsuhail364/LeetCode/tree/master/0368-largest-divisible-subset) |
 | [0445-add-two-numbers-ii](https://github.com/mohammedsuhail364/LeetCode/tree/master/0445-add-two-numbers-ii) |
@@ -2569,6 +2570,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Brainteaser
 |  |
 | ------- |
+| [0319-bulb-switcher](https://github.com/mohammedsuhail364/LeetCode/tree/master/0319-bulb-switcher) |
 | [2503-longest-subarray-with-maximum-bitwise-and](https://github.com/mohammedsuhail364/LeetCode/tree/master/2503-longest-subarray-with-maximum-bitwise-and) |
 | [2533-bitwise-xor-of-all-pairings](https://github.com/mohammedsuhail364/LeetCode/tree/master/2533-bitwise-xor-of-all-pairings) |
 | [2837-minimum-operations-to-make-the-integer-zero](https://github.com/mohammedsuhail364/LeetCode/tree/master/2837-minimum-operations-to-make-the-integer-zero) |
