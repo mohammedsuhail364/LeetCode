@@ -1,15 +1,21 @@
 class Solution:
-    def wiggleMaxLength(self, nums: List[int]) -> int:
+    def wiggleMaxLength(self, nums: list[int]) -> int:
         n=len(nums)
-        @lru_cache(None)
-        def dfs(prev,cur,is_up):
-            if cur>=n:
-                return 0
+        memo={}
+        def dfs(i,prev,is_up):
+            if (i,prev,is_up) in memo:
+                return memo[(i,prev,is_up)]
+            if i>=n:return 0
             # skip the current one
-            skip=dfs(prev,cur+1,is_up)
-            # include the current one
-            include=0
-            if prev==-1 or (nums[prev]<nums[cur] and is_up) or (nums[prev]>nums[cur] and not is_up):
-                include=1+dfs(cur,cur+1,not is_up)
-            return max(skip,include)
-        return max(dfs(-1,0,True),dfs(-1,0,False))
+            skip=dfs(i+1,prev,is_up)
+            take=0
+            if prev==-1:
+                return 1+dfs(i+1,i,is_up)
+            currDiff=nums[i]-nums[prev]
+            if (currDiff<0 and not is_up)or(currDiff>0 and is_up):
+                take=1+dfs(i+1,i,not is_up)
+            memo[(i,prev,is_up)]= max(skip,take)
+            return memo[(i,prev,is_up)]
+        up=dfs(0,-1,True)
+        down=dfs(0,-1,False)
+        return max(up,down)
